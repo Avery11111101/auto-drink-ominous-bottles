@@ -289,9 +289,9 @@ public class AutoDrinkOminousBottlesClient implements ClientModInitializer {
         if (client != null && client.getSoundManager() != null) {
             try {
                 if (success) {
-                    client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING.value(), 1.2F, 0.6F));
+                    PlatformCompat.playUiSound(client, SoundEvents.NOTE_BLOCK_PLING, 1.2F, 0.6F);
                 } else {
-                    client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BASS.value(), 0.5F, 1.0F));
+                    PlatformCompat.playUiSound(client, SoundEvents.NOTE_BLOCK_BASS, 0.5F, 1.0F);
                 }
             } catch (Exception ignored) {}
         }

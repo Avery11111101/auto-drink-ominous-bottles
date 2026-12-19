@@ -1,12 +1,12 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.16.3'
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
     id 'maven-publish'
 }
 
 def targetMc = project.findProperty('targetMc')?.toString() ?: project.findProperty('target_mc')?.toString() ?: '26.3'
 def versionPropsFile = file("versions/${targetMc}/version.properties")
 if (!versionPropsFile.exists()) {
-    throw new GradleException("找不到版本設定檔：${versionPropsFile}（可用目標：26.1, 26.2, 26.3）")
+    throw new GradleException("找不到版本設定檔：${versionPropsFile}（可用目標：26.1, 26.2, 26.3, 26.4）")
 }
 
 def versionProps = new Properties()

@@ -4,6 +4,9 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.BossHealthOverlay;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
+import net.minecraft.sounds.SoundEvent;
 
 /**
  * Minecraft 26.1.x 版本相容層。
@@ -35,5 +38,9 @@ public final class PlatformCompat {
 
     public static boolean isHudHidden(Minecraft client) {
         return client == null || client.options == null || client.options.hideGui;
+    }
+
+    public static void playUiSound(Minecraft client, Holder<SoundEvent> sound, float pitch, float volume) {
+        client.getSoundManager().play(SimpleSoundInstance.forUI(sound.value(), pitch, volume));
     }
 }

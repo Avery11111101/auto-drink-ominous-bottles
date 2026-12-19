@@ -68,7 +68,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mc_version: ['26.1', '26.2', '26.3']
+        mc_version: ['26.1', '26.2', '26.3', '26.4']
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -148,6 +148,7 @@ jobs:
             echo "- Minecraft 26.1.x（\`+mc26.1\`）"
             echo "- Minecraft 26.2（\`+mc26.2\`）"
             echo "- Minecraft 26.3（\`+mc26.3\`）"
+            echo "- Minecraft 26.4.x（\`+mc26.4\`）"
             echo ""
             echo "## 包含的 Commit 與變更明細"
             if [[ -n "$PREV_TAG" ]]; then
@@ -204,7 +205,7 @@ jobs:
             exit 0
           fi
 
-          for MC_LINE in 26.1 26.2 26.3; do
+          for MC_LINE in 26.1 26.2 26.3 26.4; do
             JAR_FILE=$(find dist -maxdepth 1 -type f -name "*+mc${MC_LINE}.jar" | head -n 1)
             if [[ -z "$JAR_FILE" ]]; then
               echo "找不到 MC ${MC_LINE} 的 JAR 檔案，跳過。"

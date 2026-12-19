@@ -1,5 +1,6 @@
 package com.shumsic.autodrinkominousbottles.gui;
 
+import com.shumsic.autodrinkominousbottles.compat.CompatScreen;
 import com.shumsic.autodrinkominousbottles.compat.PlatformCompat;
 import com.shumsic.autodrinkominousbottles.config.ModConfig;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -8,7 +9,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
-public class RaidHudEditScreen extends Screen {
+public class RaidHudEditScreen extends CompatScreen {
     private final Screen parent;
     private final ModConfig config;
 
@@ -115,8 +116,7 @@ public class RaidHudEditScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphicsExtractor, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphicsExtractor, mouseX, mouseY, partialTick);
+    protected void extractCompatRenderState(GuiGraphicsExtractor guiGraphicsExtractor) {
 
         // 繪製標題與說明文字
         guiGraphicsExtractor.centeredText(this.font, this.title, this.width / 2, 12, 0xFFFFFFFF);
