@@ -67,6 +67,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         mc_version: ['26.1', '26.2', '26.3', '26.4']
     steps:
@@ -89,12 +90,25 @@ jobs:
 
       - name: Build mod JAR for MC ${{ matrix.mc_version }}
         run: |
+          GRADLE_CMD="gradle"
           if [[ -f ./gradlew ]]; then
             chmod +x ./gradlew
-            ./gradlew build -PtargetMc=${{ matrix.mc_version }}
-          else
-            gradle build -PtargetMc=${{ matrix.mc_version }}
+            GRADLE_CMD="./gradlew"
           fi
+          MAX_ATTEMPTS=3
+          for ATTEMPT in $(seq 1 $MAX_ATTEMPTS); do
+            echo "Build attempt ${ATTEMPT}/${MAX_ATTEMPTS} for MC ${{ matrix.mc_version }}..."
+            if $GRADLE_CMD build -PtargetMc=${{ matrix.mc_version }} --no-daemon; then
+              exit 0
+            fi
+            if [[ "$ATTEMPT" -lt "$MAX_ATTEMPTS" ]]; then
+              WAIT_SEC=$((ATTEMPT * 15))
+              echo "建置失敗（可能是 Maven Central 429 限流），等待 ${WAIT_SEC} 秒後重試..."
+              sleep "$WAIT_SEC"
+            fi
+          done
+          echo "已達最大重試次數（${MAX_ATTEMPTS}），建置失敗。"
+          exit 1
 
       - name: Collect release artifacts
         run: |
