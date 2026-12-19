@@ -1,5 +1,6 @@
 package com.shumsic.autodrinkominousbottles.hud;
 
+import com.shumsic.autodrinkominousbottles.compat.PlatformCompat;
 import com.shumsic.autodrinkominousbottles.config.ModConfig;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.minecraft.client.DeltaTracker;
@@ -12,7 +13,7 @@ public class RaidStatusHudRenderer implements HudElement {
     @Override
     public void extractRenderState(GuiGraphicsExtractor guiGraphicsExtractor, DeltaTracker deltaTracker) {
         Minecraft client = Minecraft.getInstance();
-        if (client == null || client.player == null || client.gui == null || client.gui.hud == null || client.gui.hud.isHidden()) {
+        if (client == null || client.player == null || PlatformCompat.isHudHidden(client)) {
             return;
         }
 

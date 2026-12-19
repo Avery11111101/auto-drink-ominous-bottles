@@ -1,6 +1,7 @@
 package com.shumsic.autodrinkominousbottles.hud;
 
 import com.shumsic.autodrinkominousbottles.RaidMessageDetector;
+import com.shumsic.autodrinkominousbottles.compat.PlatformCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.BossHealthOverlay;
 import net.minecraft.client.gui.components.LerpingBossEvent;
@@ -156,8 +157,7 @@ public class RaidStatusTracker {
 
     private LerpingBossEvent findActiveRaidBar(Minecraft client) {
         try {
-            if (client.gui == null || client.gui.hud == null) return null;
-            BossHealthOverlay hud = client.gui.hud.getBossOverlay();
+            BossHealthOverlay hud = PlatformCompat.getBossOverlay(client);
             if (hud == null) return null;
 
             for (Field f : hud.getClass().getDeclaredFields()) {

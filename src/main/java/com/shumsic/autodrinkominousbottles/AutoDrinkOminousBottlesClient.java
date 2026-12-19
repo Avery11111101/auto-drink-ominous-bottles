@@ -1,6 +1,7 @@
 package com.shumsic.autodrinkominousbottles;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.shumsic.autodrinkominousbottles.compat.PlatformCompat;
 import com.shumsic.autodrinkominousbottles.config.ModConfig;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -74,7 +75,7 @@ public class AutoDrinkOminousBottlesClient implements ClientModInitializer {
 
         KeyMapping toggle = KeyMappingHelper.registerKeyMapping(new KeyMapping(
             "key.auto_drink_ominous_bottles.toggle",
-            InputConstants.Type.KEYBOARD,
+            PlatformCompat.keyboardInputType(),
             InputConstants.KEY_R,
             CATEGORY
         ));
@@ -316,8 +317,7 @@ public class AutoDrinkOminousBottlesClient implements ClientModInitializer {
 
     private boolean isRaidVictoryBarVisible(Minecraft client) {
         try {
-            if (client.gui == null || client.gui.hud == null) return false;
-            BossHealthOverlay hud = client.gui.hud.getBossOverlay();
+            BossHealthOverlay hud = PlatformCompat.getBossOverlay(client);
             if (hud == null) return false;
             boolean sawMap = false;
 
@@ -341,8 +341,7 @@ public class AutoDrinkOminousBottlesClient implements ClientModInitializer {
 
     private boolean isRaidActiveBarVisible(Minecraft client) {
         try {
-            if (client.gui == null || client.gui.hud == null) return false;
-            BossHealthOverlay hud = client.gui.hud.getBossOverlay();
+            BossHealthOverlay hud = PlatformCompat.getBossOverlay(client);
             if (hud == null) return false;
             boolean sawMap = false;
 

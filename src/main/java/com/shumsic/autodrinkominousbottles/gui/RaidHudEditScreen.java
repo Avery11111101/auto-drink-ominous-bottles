@@ -1,6 +1,6 @@
 package com.shumsic.autodrinkominousbottles.gui;
 
-import com.mojang.blaze3d.platform.InputConstants;
+import com.shumsic.autodrinkominousbottles.compat.PlatformCompat;
 import com.shumsic.autodrinkominousbottles.config.ModConfig;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -75,7 +75,7 @@ public class RaidHudEditScreen extends Screen {
     }
 
     private boolean isLeftClick(MouseButtonEvent event) {
-        return event.button() == InputConstants.MOUSE_BUTTON_LEFT || event.button() == 0;
+        return PlatformCompat.isLeftClick(event.button());
     }
 
     @Override
@@ -145,8 +145,6 @@ public class RaidHudEditScreen extends Screen {
 
     @Override
     public void onClose() {
-        if (this.minecraft != null && this.minecraft.gui != null) {
-            this.minecraft.gui.setScreen(this.parent);
-        }
+        PlatformCompat.setScreen(this.minecraft, this.parent);
     }
 }

@@ -3,11 +3,35 @@ plugins {
     id 'maven-publish'
 }
 
-version = project.mod_version
+def targetMc = project.findProperty('targetMc')?.toString() ?: project.findProperty('target_mc')?.toString() ?: '26.3'
+def versionPropsFile = file("versions/${targetMc}/version.properties")
+if (!versionPropsFile.exists()) {
+    throw new GradleException("找不到版本設定檔：${versionPropsFile}（可用目標：26.1, 26.2, 26.3）")
+}
+
+def versionProps = new Properties()
+versionPropsFile.withInputStream { versionProps.load(it) }
+
+def mcVersion = versionProps.getProperty('minecraft_version')
+def loaderVersion = versionProps.getProperty('loader_version')
+def fabricApiVersion = versionProps.getProperty('fabric_api_version')
+def modmenuVersion = versionProps.getProperty('modmenu_version')
+def clothConfigVersion = versionProps.getProperty('cloth_config_version')
+def minecraftDependency = versionProps.getProperty('minecraft_dependency')
+
+version = "${project.mod_version}+mc${targetMc}"
 group = project.maven_group
 
 base {
     archivesName = project.archives_base_name
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir "versions/${targetMc}/java"
+        }
+    }
 }
 
 repositories {
@@ -18,17 +42,29 @@ repositories {
 }
 
 dependencies {
-    minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    minecraft "com.mojang:minecraft:${mcVersion}"
+    implementation "net.fabricmc:fabric-loader:${loaderVersion}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabricApiVersion}"
 
-    compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
-    compileOnly "me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}"
+    compileOnly "com.terraformersmc:modmenu:${modmenuVersion}"
+    compileOnly "me.shedaniel.cloth:cloth-config-fabric:${clothConfigVersion}"
 
     testImplementation platform("org.junit:junit-bom:5.14.1")
     testImplementation "org.junit.jupiter:junit-jupiter"
     testRuntimeOnly "org.junit.platform:junit-platform-launcher"
     testImplementation "com.google.code.gson:gson:2.11.0"
+}
+
+processResources {
+    inputs.property 'mod_version', version
+    inputs.property 'minecraft_dependency', minecraftDependency
+
+    filesMatching('fabric.mod.json') {
+        expand(
+            'mod_version': version,
+            'minecraft_dependency': minecraftDependency
+        )
+    }
 }
 
 java {
@@ -46,4 +82,3 @@ test {
     useJUnitPlatform()
     jvmArgs "-Dfile.encoding=UTF-8", "-Dsun.jnu.encoding=UTF-8"
 }
-

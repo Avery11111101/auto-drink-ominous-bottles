@@ -1,5 +1,6 @@
 package com.shumsic.autodrinkominousbottles.config;
 
+import com.shumsic.autodrinkominousbottles.compat.PlatformCompat;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -153,11 +154,7 @@ public class FallbackConfigScreen extends Screen {
             // 12. Adjust HUD Position Button
             this.addRenderableWidget(Button.builder(
                     Component.translatable("config.auto_drink_ominous_bottles.button.edit_hud"),
-                    button -> {
-                        if (this.minecraft != null && this.minecraft.gui != null) {
-                            this.minecraft.gui.setScreen(new com.shumsic.autodrinkominousbottles.gui.RaidHudEditScreen(this));
-                        }
-                    }
+                    button -> PlatformCompat.setScreen(this.minecraft, new com.shumsic.autodrinkominousbottles.gui.RaidHudEditScreen(this))
             ).bounds(leftX, leftY, colW, 20).build());
             leftY += spacing;
         }
@@ -268,9 +265,7 @@ public class FallbackConfigScreen extends Screen {
                 button -> {
                     config.validate();
                     config.save();
-                    if (this.minecraft != null && this.minecraft.gui != null) {
-                        this.minecraft.gui.setScreen(this.parent);
-                    }
+                    PlatformCompat.setScreen(this.minecraft, this.parent);
                 }
         ).bounds(centerX - 100, this.height - 28, 200, 20).build());
     }
@@ -396,8 +391,6 @@ public class FallbackConfigScreen extends Screen {
     public void onClose() {
         config.validate();
         config.save();
-        if (this.minecraft != null && this.minecraft.gui != null) {
-            this.minecraft.gui.setScreen(this.parent);
-        }
+        PlatformCompat.setScreen(this.minecraft, this.parent);
     }
 }
